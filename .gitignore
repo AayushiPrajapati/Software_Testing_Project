@@ -1,0 +1,35 @@
+# Object files
+*.o
+build/
+
+# Executables
+standalone_test
+integrity_test
+afl_harness
+logic_harness_afl
+logic_harness_enhanced_afl
+fuzz_harness_enhanced_afl
+replay_crash
+buggy_harness
+buggy_harness_afl
+
+# AFL++ Output Directories
+afl_output/
+logic_output/
+enhanced_logic_output/
+enhanced_fuzz_output/
+fuzz_output/
+
+# Temporary Test Files
+*.log
+*.bin
+/tmp/
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.DS_Store
+
+# Results directory (optional - uncomment if you want to commit results)
+# RESULTS/

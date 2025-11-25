@@ -1,0 +1,95 @@
+=== Complete Fuzz Testing Demo ===
+
+This demo shows detection of both memory bugs (crashes) and logic bugs (wrong results).
+
+Press Enter to begin...
+>>> PART 1: Project Statistics <<<
+
+=== Line Count ===
+Header files:
+ 269 total
+Source files:
+ 1092 total
+Fuzz harness:
+402 fuzz/fuzz_harness.c
+Total production code:
+1361
+=================
+
+Press Enter to continue...
+--- Part 2: Successful Testing ---
+
+
+===============================================
+  Data Structure Fuzzing Test Demonstration
+===============================================
+
+=== Stress Test (Fuzzing Simulation) ===
+
+Performing 1000 random operations...
+   After 200 operations:
+     HashMap: 24 entries, 0.75 load factor, 1 rehashes
+     AVL Tree: 32 nodes, height 6, 14 rotations
+   After 400 operations:
+     HashMap: 38 entries, 0.59 load factor, 2 rehashes
+     AVL Tree: 39 nodes, height 6, 26 rotations
+   After 600 operations:
+     HashMap: 44 entries, 0.69 load factor, 2 rehashes
+     AVL Tree: 56 nodes, height 7, 38 rotations
+   After 800 operations:
+     HashMap: 45 entries, 0.70 load factor, 2 rehashes
+     AVL Tree: 56 nodes, height 7, 45 rotations
+   After 1000 operations:
+     HashMap: 44 entries, 0.69 load factor, 2 rehashes
+     AVL Tree: 59 nodes, height 7, 54 rotations
+
+Final statistics:
+
+=== Hash Map Statistics ===
+Size (entries):      44
+Capacity (buckets):  64
+Load Factor:         68.75%
+Collision Count:     27
+Rehash Count:        2
+Non-Empty Buckets:   39
+Max Chain Length:    2
+Avg Chain Length:    1.13
+===========================
+
+
+=== AVL Tree Statistics ===
+Size (nodes):        59
+Height:              7
+Total Rotations:     54
+  LL Rotations:      18
+  RR Rotations:      20
+  LR Rotations:      10
+  RL Rotations:      6
+Is Balanced:         Yes
+Min Key:             1
+Max Key:             99
+===========================
+
+Stress test completed successfully!
+
+===============================================
+  All tests completed successfully!
+===============================================
+
+
+Press Enter to continue...
+--- Part 3: Memory Bug Detection ---
+
+Demonstrating AddressSanitizer catching a buffer overflow...
+
+Code:
+#include <string.h>
+int main() {
+    char buf[5];
+    strcpy(buf, "This overflows!");
+    return 0;
+}
+
+Compiling with AddressSanitizer...
+Running (will be caught)...
+

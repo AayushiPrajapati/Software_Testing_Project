@@ -1,0 +1,27 @@
+https://github.com/AayushiPrajapati/Software_Testing_Project.git
+
+OR
+
+Local Repository: /home/aayushi/Desktop/testing_project_datastructureLib
+
+---
+
+INSTRUCTIONS FOR INSTRUCTORS:
+============================
+
+To build and test the project:
+
+1. Prerequisites:
+   sudo apt-get install clang build-essential afl++
+
+2. Build:
+   cd testing_project_datastructureLib
+   make all
+
+3. Run demonstrations:
+   ./demo_complete.sh
+
+4. Verify line count:
+   make count
+
+For detailed instructions, see README.md in the project directory.
